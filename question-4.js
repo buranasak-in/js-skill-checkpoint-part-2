@@ -19,20 +19,33 @@ const alphaTechWithCompany = alphaTech.map(employee => ({
   ...employee,
   company: "alphaTech"
 }));
+// console.log(alphaTechWithCompany);
 
 const betaSoftWithCompany = betaSoft.map(employee => ({
   ...employee,
   company: "betaSoft"
 }));
+// console.log(betaSoftWithCompany);
 
-const allEmployees = [...alphaTechWithCompany, ...betaSoftWithCompany];
+const gammaDevWithCompany = gammaDev.map(employee => ({
+  ...employee,
+  company: "gammaDev"
+}));
+// console.log(gammaDevWithCompany);
+
+const allEmployees = [
+  ...alphaTechWithCompany, 
+  ...betaSoftWithCompany, 
+  ...gammaDevWithCompany];
+// console.log(allEmployees);
+
 
 const result = allEmployees.filter((employee) => {
-  return employee.department === 'Enginring' && employee.age >= 20;
+  return employee.department === 'Engineering' && employee.age >= 20
 }).map((employee) => {
   return {
     name: employee.name,
-    company: '' 
+    company: employee.company 
   };
 });
 
